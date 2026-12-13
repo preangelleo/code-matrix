@@ -1,0 +1,31 @@
+{
+  "id": "bridge",
+  "template": "bridge",
+  "title": "Moon on Water",
+  "fps": 25,
+  "duration": 18,
+  "cues": {
+    "form": 0,
+    "act": 4,
+    "read": 8.6,
+    "resume": 13.4
+  },
+  "captions": [
+    [
+      0,
+      "Moonlight under the bridge is rows of characters"
+    ],
+    [
+      4,
+      "The wind rises and every row starts to sway"
+    ],
+    [
+      8.6,
+      "How far a row moves depends on its depth"
+    ],
+    [
+      13.4,
+      "Offset the rows, and the water ripples"
+    ]
+  ]
+}

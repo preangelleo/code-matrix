@@ -1,0 +1,15 @@
+{
+  "id": "tree-words",
+  "template": "tree",
+  "title": "Split in Two",
+  "fps": 25,
+  "duration": 18,
+  "words": "tree-words.timestamps.json",
+  "start": 0,
+  "cues": {
+    "form": "Every branch",
+    "act": "Each new level",
+    "read": "To count them",
+    "resume": "Nine levels"
+  }
+}

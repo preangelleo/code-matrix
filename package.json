@@ -1,0 +1,19 @@
+{
+  "name": "code-matrix",
+  "version": "1.0.0",
+  "description": "Draw people, places and data with the readable source code that drives them, then unfold the function on cue. Deterministic HyperFrames scenes for explainer videos.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {"code-matrix": "bin/code-matrix.mjs"},
+  "scripts": {
+    "demo": "node bin/code-matrix.mjs demo",
+    "demo:all": "node bin/code-matrix.mjs demo --all",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "gsap": "3.13.0",
+    "hyperframes": "0.8.208"
+  },
+  "keywords": ["hyperframes", "ascii-art", "code-art", "explainer-video", "generative", "canvas", "motion-graphics"]
+}
