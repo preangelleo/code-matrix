@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-[![code-matrix 演示：一张脸、一座桥、一棵树，都由驱动它们的代码画成](https://p.preangel.me/code-matrix/code-matrix-demo.gif)](https://p.preangel.me/code-matrix/code-matrix-demo.mp4)
+[![code-matrix 演示：一棵树由它自己的递归函数源码画成](https://p.preangel.me/code-matrix/code-matrix-demo-tree-1213.gif)](https://p.preangel.me/code-matrix/code-matrix-demo.mp4)
 
 ▶ **观看 54 秒完整样片**：[中文字幕版](https://p.preangel.me/code-matrix/code-matrix-demo.mp4) · [英文字幕版](https://p.preangel.me/code-matrix/code-matrix-demo-en.mp4)
 

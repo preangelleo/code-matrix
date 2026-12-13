@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-[![code-matrix demo: a face, a bridge and a tree drawn with the code that drives them](https://p.preangel.me/code-matrix/code-matrix-demo.gif)](https://p.preangel.me/code-matrix/code-matrix-demo-en.mp4)
+[![code-matrix demo: a tree drawn with the code of its own recursive function](https://p.preangel.me/code-matrix/code-matrix-demo-tree-1213.gif)](https://p.preangel.me/code-matrix/code-matrix-demo-en.mp4)
 
 ▶ **Watch the full 54s demo** — [English captions](https://p.preangel.me/code-matrix/code-matrix-demo-en.mp4) · [Chinese captions](https://p.preangel.me/code-matrix/code-matrix-demo.mp4)
 
