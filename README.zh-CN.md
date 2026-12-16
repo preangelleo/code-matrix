@@ -107,6 +107,15 @@ export default function wave({m, tag, label, serif, hash, mix, step, T}) {
 
 原理：遮罩按 8×12 像素一格采样，共 240×90 格。被覆盖的格子印一个取自规则源码的字符，颜色和亮度按该格的标记，画面上从不出现实心底图。`T` 里是四拍的时刻，用 `step(T.act, T.act + 1, t)` 就能在节拍上触发动作。固定的伪随机用 `hash(i)`，不要用 `Math.random()`、`Date.now()`，也不要用上一帧的状态。
 
+## v2.2 战术光学 HUD 与统一规范
+
+Code Matrix **v2.2** 锁定 **Noir（`#2c2b26`）** 品牌底色与每景常驻**代码雨**（16:9 横屏长片与 9:16 竖屏短片通用），并新增零依赖战术光学 HUD 工具箱 `lib/hud.mjs` 与 `orbital` 轨道模板：
+
+- **锁底 Noir + 代码雨常驻**：底色固定 `#2c2b26`，低饱和冷青蓝族（`#78dedc`、`#71bbde`、`#6a9bcc`、`#c4f0f0`）用于线条、360° 刻度环、斜穿轨道线、雷达扫描、HUD 与光效，橙红 `#d97757` 仅少量点缀。
+- **卡片与边框优选原则**：不影响看清文字时，全透明优于半透明，半透明优于不透明；边框虚线优于实线。
+- **零依赖组件库（`lib/hud.mjs`）**：提供 Keyhole 四角遥测、跳动数字、360° 方位刻度环、斜穿轨道线、可复用雷达扫描（`svgRadarScan` / `radarScanUpdate`）与目标框/引线标注，支持 16:9 与 `portrait: true` 9:16。
+- **4K DPR 字形图集**：`lib/matrix.mjs` 按 `window.devicePixelRatio` 自适应缩放，保证 4K 渲染锐利。
+
 ## 测试
 
 ```bash
@@ -115,7 +124,7 @@ npm test
 
 ## 许可
 
-[MIT](LICENSE)。依赖各自保留原许可：HyperFrames 为 Apache-2.0，GSAP 为 [GSAP Standard License](https://gsap.com/standard-license)（免费，可商用）。两者都从 npm 安装，不随仓库分发。
+[MIT](LICENSE)。依赖各自保留原许可：HyperFrames 为 Apache-2.0，GSAP 为 [GSAP Standard License](https://gsap.com/standard-license)（免费，可商用）。两者都从 npm 安装，不随仓库分发。`lib/hud.mjs` 的战术光学 HUD 视觉原语受 `bilawalsidhu/gods-eye-view`（Copyright (c) 2026 Bilawal Sidhu，MIT）启发洁净重写，不含任何第三方非 MIT 数据集。
 
 ---
 

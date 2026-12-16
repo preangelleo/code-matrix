@@ -38,6 +38,8 @@ npm run demo          # renders out/tree.mp4 (18 s, 1920×1080, 25 fps)
 |---|---|---|
 | `portrait` | A profile breathes, closes its eye and opens it again; a live readout plots the lid | `eyelid(t, blink)` drives the lid, the number and the curve |
 | `bridge` | The moon rises over a suspension bridge, cars cross, the reflection starts to ripple | `ripple(y, t)` shifts each row of water sideways |
+| `tree` | A tree grows level by level until the canopy fills the screen | `tips(n)` counts the branching tips (`2 ** n`) |
+| `orbital` | A rotating latitude/longitude globe with an inclined orbital ring and live telemetry | `speed(alt)` computes circular orbital velocity |
 | `tree` | A binary tree grows in the wind while a counter shows the tips | `tips(depth)` counts from 8 up to 512 |
 
 ## Make your own scene
@@ -107,6 +109,15 @@ export default function wave({m, tag, label, serif, hash, mix, step, T}) {
 
 How it works: the mask is sampled on an 8×12 px grid (240×90 cells). Each covered cell prints one character taken from the rule's source in that cell's color and brightness, and nothing solid is ever drawn. `T` holds the four beat times, so you can trigger actions with `step(T.act, T.act + 1, t)`. Use `hash(i)` for fixed pseudo-randomness. Don't use `Math.random()`, `Date.now()` or state from the previous frame.
 
+## v2.2 Tactical Optical HUD & Brand Standard
+
+Code Matrix **v2.2** locks the signature **Noir (`#2c2b26`)** canvas and persistent **code rain** as the visual foundation for both 16:9 long-form videos and 9:16 vertical shorts, while adding a zero-dependency tactical optical HUD toolbox in `lib/hud.mjs`:
+
+- **Locked Noir + persistent code rain**: background stays `#2c2b26`; low-saturation cold-blue accents (`#78dedc`, `#71bbde`, `#6a9bcc`, `#c4f0f0`) drive lines, azimuth rings, orbital arcs, radar sweeps, and telemetry readouts (with `#d97757` used sparingly for alerts).
+- **Card & border principles (preferences, not rigid rules)**: transparent backgrounds preferred over translucent, translucent over opaque when text remains legible; dashed borders preferred over solid.
+- **Reusable primitives (`lib/hud.mjs`)**: `hudCss` (16:9 & `portrait: true` 9:16), `hudHtml`, `hudTimecode`, `hudRollNumber`, `hudUtcStamp`, `telemetryRows`, `svgHudDefs`, `svgCornerBrackets`, `svgDetectionBox`, `svgLeaderCallout`, `svgAzimuthRing`, `svgOrbitalArcs`, `updateOrbitalComets`, `svgEdgeRulers`, `svgRadarScan`, and `radarScanUpdate`.
+- **4K DPR-aware glyph atlas**: `lib/matrix.mjs` scales the canvas and glyph atlas cleanly with `window.devicePixelRatio` for sharp 4K renders.
+
 ## Tests
 
 ```bash
@@ -115,7 +126,7 @@ npm test
 
 ## License
 
-[MIT](LICENSE). Dependencies keep their own licenses: HyperFrames is Apache-2.0, and GSAP is under the [GSAP Standard License](https://gsap.com/standard-license) (free, including commercial use). Both are installed from npm, not bundled.
+[MIT](LICENSE). Dependencies keep their own licenses: HyperFrames is Apache-2.0, and GSAP is under the [GSAP Standard License](https://gsap.com/standard-license) (free, including commercial use). Both are installed from npm, not bundled. Tactical optical HUD primitives in `lib/hud.mjs` are clean-room implementations inspired by `bilawalsidhu/gods-eye-view` (Copyright (c) 2026 Bilawal Sidhu, MIT); zero third-party non-MIT datasets are included.
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "code-matrix",
-  "version": "1.0.0",
-  "description": "Draw people, places and data with the readable source code that drives them, then unfold the function on cue. Deterministic HyperFrames scenes for explainer videos.",
+  "version": "2.2.0",
+  "description": "Code Matrix v2.2: draw people, places, data and intelligence-grade tactical HUDs with readable source code on a locked Noir (#2c2b26) + persistent code-rain canvas. Deterministic HyperFrames scenes for 16:9 and 9:16 videos.",
   "type": "module",
   "license": "MIT",
   "bin": {"code-matrix": "bin/code-matrix.mjs"},

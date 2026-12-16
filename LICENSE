@@ -19,3 +19,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-Party Notices (MIT)
+
+Tactical optical HUD visual primitives in `lib/hud.mjs` (corner brackets,
+Keyhole telemetry layout, azimuth rings, detection boxes, leader callouts and
+radar sweep choreography) are clean-room implementations inspired by the MIT
+open-source visual language of `bilawalsidhu/gods-eye-view`:
+
+  Copyright (c) 2026 Bilawal Sidhu (MIT License)
+
+No third-party non-MIT datasets, map tiles, satellite imagery, submarine cable
+data, or external media from that repository are included or used.

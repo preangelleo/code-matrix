@@ -8,6 +8,12 @@ import {timing, build} from '../bin/code-matrix.mjs';
 import tree from '../templates/tree.mjs';
 import portrait from '../templates/portrait.mjs';
 import bridge from '../templates/bridge.mjs';
+import orbital from '../templates/orbital.mjs';
+import {
+  hudCss, hudHtml, hudTimecode, hudRollNumber, svgAzimuthRing,
+  svgDetectionBox, svgRadarScan,
+} from '../lib/hud.mjs';
+import {PALETTE, BLUEPRINT_ACCENTS} from '../lib/palette.mjs';
 
 const board = {fps: 25, scenes: [{id: 's02', start_frame: 500, frames: 450}]};
 const words = ['branch', 'es', 'grow', 'up', 'split', 'split', 'read', 'reset', 'read'].map((text, i) => ({
@@ -72,4 +78,21 @@ test('build writes a self-contained composition, including a custom template', a
   assert.match(html, /function height\(x, t\)/);
   assert.match(html, /#101010/);
   assert.ok(existsSync(join(dir, 'out/vendor/gsap.min.js')));
+});
+
+test('orbital template and v2.2 HUD primitives lock Noir #2c2b26 and support 16:9 + 9:16', () => {
+  assert.equal(PALETTE.background, '#2c2b26');
+  assert.equal(BLUEPRINT_ACCENTS.background, '#2c2b26');
+  const {rule: speed} = orbital({});
+  assert.ok(speed(400) > 7500 && speed(400) < 7800);
+  const css169 = hudCss();
+  const css916 = hudCss({portrait: true});
+  assert.doesNotMatch(css169, /#060b12|#0b1522/i);
+  assert.match(css916, /bottom:\s*270px/);
+  assert.equal(hudTimecode(12.5), 'T+00:00:12.50');
+  const html = hudHtml({channel: 'TEST', heroNumber: hudRollNumber(100, 1)});
+  assert.match(html, /id="gev-tc"/);
+  assert.match(svgAzimuthRing(960, 540, 260), /090/);
+  assert.match(svgDetectionBox(100, 100, 200, 120, 'TGT-01'), /TGT-01/);
+  assert.match(svgRadarScan(960, 540, 240, {targets: [{angle: 45, dist: 0.5, label: 'NODE'}]}), /gev-radar/);
 });

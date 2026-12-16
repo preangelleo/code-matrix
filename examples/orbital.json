@@ -1,0 +1,18 @@
+{
+  "id": "orbital",
+  "template": "orbital",
+  "title": "ORBITAL VELOCITY",
+  "fps": 25,
+  "duration": 18,
+  "cues": {
+    "form": 0,
+    "act": 3,
+    "read": 8,
+    "resume": 13
+  },
+  "hud": {
+    "channel": "CODE MATRIX // ORBITAL",
+    "status": "TRACKING",
+    "coords": "LEO 400 KM · 7.67 KM/S"
+  }
+}

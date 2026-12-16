@@ -11,8 +11,8 @@ import {PALETTE, ROLES} from '../lib/palette.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(ROOT, 'package.json'));
-const TEMPLATES = ['portrait', 'bridge', 'tree'];
-const DEMO = ['portrait', 'bridge', 'tree'];
+const TEMPLATES = ['portrait', 'bridge', 'tree', 'orbital'];
+const DEMO = ['portrait', 'bridge', 'tree', 'orbital'];
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 
 // Scene timing: either seconds, or words looked up in a word-timestamp file.
@@ -55,7 +55,8 @@ export async function build(sceneFile, outDir) {
     if (!ROLES.includes(role)) throw Error('Unknown palette role: ' + role);
   const colors = ROLES.map(role => roles[role]);
   const captions = scene.captions ?? null;
-  const args = JSON.stringify({T, colors, title: scene.title, captions}).replaceAll('<', '\\u003c');
+  const hud = scene.hud ?? null;
+  const args = JSON.stringify({T, colors, title: scene.title, captions, hud}).replaceAll('<', '\\u003c');
   mkdirSync(join(outDir, 'vendor'), {recursive: true});
   copyFileSync(require.resolve('gsap/dist/gsap.min.js'), join(outDir, 'vendor/gsap.min.js'));
   writeFileSync(join(outDir, 'index.html'), `<!doctype html>
