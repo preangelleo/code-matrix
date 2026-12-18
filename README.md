@@ -38,7 +38,6 @@ npm run demo          # renders out/tree.mp4 (18 s, 1920×1080, 25 fps)
 |---|---|---|
 | `portrait` | A profile breathes, closes its eye and opens it again; a live readout plots the lid | `eyelid(t, blink)` drives the lid, the number and the curve |
 | `bridge` | The moon rises over a suspension bridge, cars cross, the reflection starts to ripple | `ripple(y, t)` shifts each row of water sideways |
-| `tree` | A tree grows level by level until the canopy fills the screen | `tips(n)` counts the branching tips (`2 ** n`) |
 | `orbital` | A rotating latitude/longitude globe with an inclined orbital ring and live telemetry | `speed(alt)` computes circular orbital velocity |
 | `tree` | A binary tree grows in the wind while a counter shows the tips | `tips(depth)` counts from 8 up to 512 |
 
